@@ -1,0 +1,691 @@
+/* Book a shoot.
+   Without motion or WebGL: the label, the closing line and the form, on paper.
+   With them (.is-live): a pinned stage where one of four versions, picked by
+   ?contact=, plays on a canvas and ends by landing the same form. */
+
+.contact {
+  /* The form's card and its parts. Dark versions swap these. */
+  --surface: #fff;
+  --surface-line: var(--line);
+  --on-surface: var(--ink);
+  --muted: var(--grey);
+  --field: #f3f4f7;
+  --error: #c0262d;
+  /* How far HUD marks sit in from the stage edge. */
+  --pad: clamp(14px, 2vw, 26px);
+
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.contact.is-dark {
+  --surface: #13161d;
+  --surface-line: rgb(255 255 255 / 0.14);
+  --on-surface: #fff;
+  --muted: rgb(255 255 255 / 0.62);
+  --field: rgb(255 255 255 / 0.06);
+  --error: #ff9b94;
+
+  background: #07080b;
+  color: #fff;
+  color-scheme: dark;
+}
+
+.contact__pin {
+  position: relative;
+  display: grid;
+  grid-template:
+    'head head' auto
+    'line line' auto
+    'alt form' 1fr
+    / minmax(0, 1fr) minmax(0, 500px);
+  align-items: end;
+  gap: clamp(14px, 3svh, 32px) var(--gutter);
+  min-height: 100svh;
+  padding: clamp(20px, 4svh, 40px) var(--gutter) var(--gutter);
+}
+
+/* A quiet label with a hairline, like the other sections. The stamp is the version's last reading. */
+.contact__head {
+  grid-area: head;
+  align-self: start;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, currentColor 28%, transparent);
+}
+
+.contact__head h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.contact__stamp {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The one line on the page allowed to go bigger than the hero headline. */
+.contact__line {
+  grid-area: line;
+  align-self: start;
+  margin: 0 0 0 -0.045em;
+  font-size: min(19vw, 32svh);
+  font-weight: 560;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+/* The form card. */
+
+.booking {
+  grid-area: form;
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--surface-line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+.booking fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking legend,
+.field > label:first-child {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field__optional {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.booking__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+}
+
+/* The radio stays in the page for keyboards and screen readers; the pill shows it. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+  font-weight: 500;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.chip:hover span {
+  border-color: currentColor;
+}
+
+.chip input:active + span {
+  transform: scale(0.97);
+}
+
+.chip input:checked + span {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.is-dark .chip input:focus-visible + span {
+  outline-color: #fff;
+}
+
+.chip input[aria-invalid='true'] + span {
+  border-color: var(--error);
+}
+
+.booking__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.booking input[type='date'],
+.booking input[type='text'],
+.booking textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--surface-line);
+  border-radius: 8px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  transition:
+    border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.booking textarea {
+  min-height: 0;
+  resize: vertical;
+}
+
+.booking input::placeholder,
+.booking textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.booking input:hover,
+.booking textarea:hover {
+  border-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+
+.booking input:focus-visible,
+.booking textarea:focus-visible {
+  border-color: var(--cobalt);
+  outline: 2px solid var(--cobalt);
+  outline-offset: 0;
+}
+
+.is-dark .booking input:focus-visible,
+.is-dark .booking textarea:focus-visible {
+  outline-color: #fff;
+}
+
+.booking input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.booking input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.booking__unsure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.booking__unsure input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--cobalt);
+}
+
+.booking__error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.booking__error:empty {
+  display: none;
+}
+
+.booking__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.booking__submit {
+  border: 0;
+}
+
+.booking__submit[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.is-dark .booking__submit:focus-visible {
+  outline-color: #fff;
+}
+
+.booking__note {
+  max-width: 26ch;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.booking__status {
+  font-size: 0.88rem;
+}
+
+.booking__status:empty {
+  display: none;
+}
+
+/* Writing in directly. */
+
+.contact__alt {
+  grid-area: alt;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.contact__alt > p:first-child {
+  color: color-mix(in oklab, currentColor 62%, transparent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact__address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.contact__email {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.contact__email:hover,
+.contact__email:focus-visible {
+  background-size: 100% 1px;
+}
+
+.contact__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.18s ease;
+}
+
+.contact__copy:hover {
+  border-color: currentColor;
+}
+
+.contact__copy:active {
+  transform: scale(0.97);
+}
+
+.contact__copied-icon,
+.contact__copy.is-copied .contact__copy-icon {
+  display: none;
+}
+
+.contact__copy.is-copied .contact__copied-icon {
+  display: block;
+  color: var(--cobalt);
+}
+
+.contact.is-dark :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .contact__pin {
+    grid-template:
+      'head' auto
+      'line' auto
+      'form' auto
+      'alt' 1fr
+      / minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .booking__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Live: a pinned stage, drawn on a canvas, under the same content. */
+
+.contact.is-live .contact__pin {
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.contact.is-live .booking,
+.contact.is-live .contact__alt {
+  user-select: text;
+}
+
+.contact__stage {
+  display: none;
+}
+
+.contact.is-live .contact__stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: clip;
+}
+
+.contact__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact__hud {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.contact.is-live .contact__head,
+.contact.is-live .contact__line,
+.contact.is-live .booking,
+.contact.is-live .contact__alt {
+  position: relative;
+  z-index: 2;
+}
+
+.contact.is-live .contact__line {
+  pointer-events: none;
+}
+
+/* Over light painting, the label and address keep a dark halo so a trail cannot swallow them. */
+.contact.is-live.is-dark .contact__head,
+.contact.is-live.is-dark .contact__alt {
+  text-shadow:
+    0 0 14px rgb(7 8 11 / 0.9),
+    0 0 3px rgb(7 8 11 / 0.9);
+}
+
+/* Bulb and Strobe draw the line on the canvas; the text stays for reading and selecting. */
+.contact.is-live.draws-line .contact__line {
+  color: transparent;
+}
+
+.contact.is-live:not(.is-landed) .booking,
+.contact.is-live:not(.is-landed) .contact__alt {
+  pointer-events: none;
+}
+
+.contact.is-live.has-cursor .contact__pin {
+  cursor: crosshair;
+}
+
+/* HUD marks: mono capitals in the corners, like the viewfinder's. */
+
+.chud {
+  position: absolute;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chud--tl {
+  top: var(--pad);
+  left: var(--pad);
+}
+
+.chud--tr {
+  top: var(--pad);
+  right: var(--pad);
+  text-align: right;
+}
+
+.chud--bl {
+  bottom: var(--pad);
+  left: var(--pad);
+}
+
+.chud--br {
+  right: var(--pad);
+  bottom: var(--pad);
+  text-align: right;
+}
+
+.chud--big {
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+
+.chud--under {
+  top: calc(var(--pad) + clamp(2rem, 4.4vw, 4rem) + 10px);
+}
+
+.chud__dot {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--cobalt);
+  vertical-align: 0.02em;
+}
+
+.chud__dot.is-off {
+  background: color-mix(in oklab, currentColor 35%, transparent);
+}
+
+/* Iris: the aperture ring's scale, sliding under an index mark. */
+
+.iris__tape {
+  position: absolute;
+  bottom: var(--pad);
+  left: 50%;
+  width: min(620px, 76vw);
+  height: 40px;
+  overflow: hidden;
+  translate: -50% 0;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+
+.iris__stops {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  will-change: transform;
+}
+
+.iris__stops span {
+  width: 72px;
+  text-align: center;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.iris__stops span.is-on {
+  opacity: 1;
+}
+
+.iris__index {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--cobalt);
+  translate: -50% 0;
+}
+
+/* Timer: the count, the lamp, the empty spot, and the spot opening into the form. */
+
+.timer__count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: min(46svh, 36vw);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.timer__count span {
+  grid-area: 1 / 1;
+  will-change: transform, filter, opacity;
+}
+
+.timer__lamp {
+  position: absolute;
+  top: var(--pad);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  translate: -50% 0;
+}
+
+.timer__lamp i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c9cdd6;
+}
+
+.timer__lamp i.is-lit {
+  background: var(--cobalt);
+  box-shadow:
+    0 0 0 4px rgb(36 71 229 / 0.18),
+    0 0 22px rgb(36 71 229 / 0.7);
+}
+
+.timer__slot {
+  --corner: var(--cobalt);
+  --arm: 22px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.timer__slot.is-shown {
+  opacity: 1;
+}
+
+/* Below the spot, clear of the count. */
+.timer__you {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  color: var(--cobalt);
+  translate: -50% 0;
+}
+
+/* The crowd fills the frame, so the marks get a paper halo to stay readable over photos. */
+.timer__hud .chud {
+  text-shadow:
+    0 0 8px var(--paper),
+    0 0 3px var(--paper),
+    0 0 1px var(--paper);
+}
+
+.timer__ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid var(--cobalt);
+  border-radius: 14px;
+  background: #fff;
+  opacity: 0;
+}
+
+/* Strobe: the sync readout's lamp. */
+
+.strobe__lamp .chud__dot {
+  transition: background-color 0.1s ease;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .chud--big {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .chud--under {
+    top: calc(var(--pad) + clamp(1.6rem, 7vw, 2.4rem) + 8px);
+  }
+}

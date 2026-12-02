@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "build-awwwards-quality-sites": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md",
+      "computedHash": "8a661b539323c08d28ece1b242de7285403469bfc0a09028f783cfc9338dcae6"
+    }
+  }
+}

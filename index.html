@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="description" content="photoism is a demonstration photography portfolio: portraits, weddings and live events." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>photoism: Find the moment in focus</title>
+    <script>
+      // Show the loading screen only when scripts run, and never leave it up.
+      document.documentElement.classList.add('loading')
+      window.loadFailsafe = setTimeout(function () {
+        document.documentElement.classList.remove('loading')
+      }, 10000)
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="loader" role="progressbar" aria-label="Loading photoism" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="loader__frame" aria-hidden="true">
+        <div class="loader__corners focus-corners"><i></i><i></i><i></i><i></i></div>
+        <span class="loader__value">0%</span>
+      </div>
+      <p aria-hidden="true">photoism</p>
+    </div>
+
+    <a class="skip" href="#work">Skip to work</a>
+
+    <div class="hero">
+      <header class="bar">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+          </svg>
+          photoism
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main class="hero__main">
+        <div class="stage" data-cursor="point" style="--x: 51%; --y: 40%">
+          <div class="stage__layers">
+            <div class="stage__soft">
+              <img
+                src="/album/beach-walk.jpg"
+                srcset="/album/beach-walk.jpg 960w, /album/beach-walk-large.jpg 1920w"
+                sizes="(max-width: 760px) 220vw, 100vw"
+                width="1920"
+                height="1280"
+                alt=""
+                draggable="false"
+                style="object-position: 50% 35%"
+              />
+            </div>
+            <div class="stage__sharp">
+              <img
+                src="/album/beach-walk.jpg"
+                srcset="/album/beach-walk.jpg 960w, /album/beach-walk-large.jpg 1920w"
+                sizes="(max-width: 760px) 220vw, 100vw"
+                width="1920"
+                height="1280"
+                alt="Man in a denim jacket and red cap standing on a hazy beach"
+                draggable="false"
+                fetchpriority="high"
+                style="object-position: 50% 35%"
+              />
+            </div>
+          </div>
+          <div class="lens focus-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="flash" aria-hidden="true"></div>
+          <p class="stage__missing">Photo unavailable</p>
+          <p class="meta">
+            <span class="meta__count">01 / 03</span>
+            <span class="meta__category">Portrait</span>
+            <span>Photo: <span class="meta__credit">Brooke Cagle</span></span>
+          </p>
+          <p class="hint js-only">
+            <span class="hint__mouse">Move to focus. Click to shoot.</span>
+            <span class="hint__touch">Drag to focus. Use the shutter.</span>
+          </p>
+          <button class="shutter js-only" type="button">
+            <span class="visually-hidden">Take the shot and show the next photo</span>
+          </button>
+        </div>
+
+        <div class="caption">
+          <h1>Find the moment in focus.</h1>
+
+          <a class="cta" href="#work">
+            View work
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />
+            </svg>
+          </a>
+          <p class="visually-hidden" aria-live="polite" data-announce></p>
+        </div>
+      </main>
+    </div>
+
+    <section class="work" id="work" aria-labelledby="work-title" tabindex="-1">
+      <div class="work__pin">
+        <header class="work__head">
+          <h2 id="work-title">Moments we kept.</h2>
+          <p class="work__count js-only" aria-hidden="true">01 / 09</p>
+        </header>
+        <div class="work__viewport">
+          <div class="work__track">
+            <div class="work__group">
+            <h3>Portraits</h3>
+            <ul aria-label="Portraits">
+              <li class="shot" style="--r: 0.6667">
+                <figure>
+                  <a class="shot__open" href="/album/car-window-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/car-window.jpg" srcset="/album/car-window.jpg 960w, /album/car-window-large.jpg 1280w" sizes="(max-width: 760px) 80vw, 30vw" width="960" height="1440" loading="lazy" decoding="async" draggable="false" alt="Woman in a white knit sweater leaning in the window of a vintage car" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Window seat</span> <span class="shot__by">Brooke Cagle</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 1.5000">
+                <figure>
+                  <a class="shot__open" href="/album/field-laugh-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/field-laugh.jpg" srcset="/album/field-laugh.jpg 960w, /album/field-laugh-large.jpg 1920w" sizes="(max-width: 760px) 80vw, 60vw" width="960" height="640" loading="lazy" decoding="async" draggable="false" alt="Woman laughing with eyes closed in a dry open field" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Field laughter</span> <span class="shot__by">Priscilla Du Preez</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 0.6667">
+                <figure>
+                  <a class="shot__open" href="/album/old-car-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/old-car.jpg" srcset="/album/old-car.jpg 960w, /album/old-car-large.jpg 1280w" sizes="(max-width: 760px) 80vw, 30vw" width="960" height="1440" loading="lazy" decoding="async" draggable="false" alt="Man in a hat and plaid coat standing before a vintage car" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Street classic</span> <span class="shot__by">Clem Onojeghuo</span></figcaption>
+                </figure>
+              </li>
+            </ul>
+            </div>
+            <div class="work__group">
+            <h3>Weddings</h3>
+            <ul aria-label="Weddings">
+              <li class="shot" style="--r: 0.6676">
+                <figure>
+                  <a class="shot__open" href="/album/embrace-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/embrace.jpg" srcset="/album/embrace.jpg 960w, /album/embrace-large.jpg 1280w" sizes="(max-width: 760px) 80vw, 30vw" width="960" height="1438" loading="lazy" decoding="async" draggable="false" alt="Groom’s arm around the back of a bride with flowers in her braid" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Held close</span> <span class="shot__by">Josh Applegate</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 1.5000">
+                <figure>
+                  <a class="shot__open" href="/album/manor-wedding-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/manor-wedding.jpg" srcset="/album/manor-wedding.jpg 960w, /album/manor-wedding-large.jpg 1920w" sizes="(max-width: 760px) 80vw, 60vw" width="960" height="640" loading="lazy" decoding="async" draggable="false" alt="Couple embracing in front of a brick manor house with a clock" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">At the manor</span> <span class="shot__by">One Wedding</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 0.6667">
+                <figure>
+                  <a class="shot__open" href="/album/first-dance-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/first-dance.jpg" srcset="/album/first-dance.jpg 960w, /album/first-dance-large.jpg 1280w" sizes="(max-width: 760px) 80vw, 30vw" width="960" height="1440" loading="lazy" decoding="async" draggable="false" alt="Black and white photo of a couple dancing under a chandelier" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">First dance</span> <span class="shot__by">Alvin Mahmudov</span></figcaption>
+                </figure>
+              </li>
+            </ul>
+            </div>
+            <div class="work__group">
+            <h3>Live</h3>
+            <ul aria-label="Live">
+              <li class="shot" style="--r: 1.5000">
+                <figure>
+                  <a class="shot__open" href="/album/saxophone-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/saxophone.jpg" srcset="/album/saxophone.jpg 960w, /album/saxophone-large.jpg 1920w" sizes="(max-width: 760px) 80vw, 60vw" width="960" height="640" loading="lazy" decoding="async" draggable="false" alt="Saxophone lit by warm stage light during a concert" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Brass section</span> <span class="shot__by">Jens Thekkeveettil</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 1.3333">
+                <figure>
+                  <a class="shot__open" href="/album/festival-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/festival.jpg" srcset="/album/festival.jpg 960w, /album/festival-large.jpg 1920w" sizes="(max-width: 760px) 80vw, 60vw" width="960" height="720" loading="lazy" decoding="async" draggable="false" alt="Festival-goer with a flower in their hair, seen from behind in a crowd" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Flower in the crowd</span> <span class="shot__by">Marvin Meyer</span></figcaption>
+                </figure>
+              </li>
+              <li class="shot" style="--r: 1.5000">
+                <figure>
+                  <a class="shot__open" href="/album/crowd-large.jpg">
+                    <span class="shot__frame">
+                      <img src="/album/crowd.jpg" srcset="/album/crowd.jpg 960w, /album/crowd-large.jpg 1920w" sizes="(max-width: 760px) 80vw, 60vw" width="960" height="640" loading="lazy" decoding="async" draggable="false" alt="Large concert crowd facing a glowing orange stage" />
+                    </span>
+                  </a>
+                  <figcaption><span class="shot__title">Main stage</span> <span class="shot__by">Yvette de Wit</span></figcaption>
+                </figure>
+              </li>
+            </ul>
+            </div>
+          </div>
+        </div>
+        <div class="work__progress js-only" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title" tabindex="-1">
+      <div class="process__pin">
+        <header class="process__head">
+          <h2 id="process-title">How we get the shot.</h2>
+        </header>
+        <div class="process__stage">
+          <ol class="process__steps">
+            <li class="step" data-focus="0.32 0.48">
+              <p class="step__num">Step 01</p>
+              <h3>Plan</h3>
+              <p>We talk through the day, the places and the people, then build a shot list together.</p>
+              <p class="step__detail">Week 0 ▸ 20-min call</p>
+              <figure>
+                <img src="/process/plan.jpg" srcset="/process/plan.jpg 960w, /process/plan-large.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="A film camera resting on an orange notebook on a white desk, beside a keyboard and mouse" />
+              </figure>
+            </li>
+            <li class="step" data-focus="0.55 0.55">
+              <p class="step__num">Step 02</p>
+              <h3>Shoot</h3>
+              <p>We stay in the background and wait for the moments nobody posed for.</p>
+              <p class="step__detail">Day 1 ▸ 1 to 10 hours</p>
+              <figure>
+                <img src="/process/shoot.jpg" srcset="/process/shoot.jpg 960w, /process/shoot-large.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="960" height="540" loading="lazy" decoding="async" alt="An empty photo studio with a white backdrop, softboxes and lights on stands" />
+              </figure>
+            </li>
+            <li class="step" data-focus="0.55 0.55">
+              <p class="step__num">Step 03</p>
+              <h3>Edit</h3>
+              <p>We cut the take down to the keepers and grade each one by hand.</p>
+              <p class="step__detail">Week 1–2 ▸ cull + grade</p>
+              <figure>
+                <img src="/process/edit.jpg" srcset="/process/edit.jpg 960w, /process/edit-large.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="Hands holding a strip of film negatives beside a film camera on a white table" />
+              </figure>
+            </li>
+            <li class="step" data-focus="0.52 0.38">
+              <p class="step__num">Step 04</p>
+              <h3>Deliver</h3>
+              <p>You get a private online gallery, full-size files, and prints if you want them.</p>
+              <p class="step__detail">Week 3 ▸ gallery + files</p>
+              <figure>
+                <img src="/process/deliver.jpg" srcset="/process/deliver.jpg 960w, /process/deliver-large.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="960" height="640" loading="lazy" decoding="async" alt="A hand holding out a freshly exposed instant print in a dim room" />
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <div class="contact__pin">
+        <div class="contact__stage"></div>
+        <header class="contact__head">
+          <h2 id="contact-title">Book a shoot.</h2>
+        </header>
+        <p class="contact__line">Your turn.</p>
+        <form
+          class="booking"
+          id="book"
+          action="mailto:hello@photoism.example?subject=Booking%20request"
+          method="post"
+          enctype="text/plain"
+          aria-labelledby="contact-title"
+          data-address="hello@photoism.example"
+        >
+          <fieldset class="booking__type">
+            <legend>What are we shooting?</legend>
+            <div class="booking__chips">
+              <label class="chip"><input type="radio" name="type" value="Portrait" required aria-describedby="booking-type-error" /><span>Portrait</span></label>
+              <label class="chip"><input type="radio" name="type" value="Wedding" aria-describedby="booking-type-error" /><span>Wedding</span></label>
+              <label class="chip"><input type="radio" name="type" value="Live" aria-describedby="booking-type-error" /><span>Live</span></label>
+            </div>
+            <p class="booking__error" id="booking-type-error"></p>
+          </fieldset>
+          <div class="booking__row">
+            <div class="field">
+              <label for="booking-date">When</label>
+              <input id="booking-date" name="date" type="date" />
+              <label class="booking__unsure"><input type="checkbox" name="unsure" value="yes" /> Not sure yet</label>
+            </div>
+            <div class="field">
+              <label for="booking-name">Your name</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="booking-name-error" />
+              <p class="booking__error" id="booking-name-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="booking-words">A few words <span class="field__optional">(optional)</span></label>
+            <textarea id="booking-words" name="words" rows="3" maxlength="600" placeholder="Where, who, any ideas"></textarea>
+          </div>
+          <div class="booking__send">
+            <button class="cta booking__submit" type="submit">
+              Send request
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />
+              </svg>
+            </button>
+            <p class="booking__note">Opens your email app. Nothing is sent from this page.</p>
+          </div>
+          <p class="booking__status" role="status"></p>
+        </form>
+        <div class="contact__alt">
+          <p>Or write to us directly</p>
+          <p class="contact__address">
+            <a class="contact__email" href="mailto:hello@photoism.example">hello@photoism.example</a>
+            <button class="contact__copy js-only" type="button">
+              <svg class="contact__copy-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5" /><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5" /></g></svg>
+              <svg class="contact__copied-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.25" /><path d="m8.25 12.25 2.5 2.5 5-5.25" /></g></svg>
+              <span class="contact__copy-label">Copy address</span>
+            </button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="viewer" aria-label="Photo viewer">
+      <button class="viewer__button viewer__close" type="button" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="9.25" /><path d="m9.25 9.25 5.5 5.5m0-5.5-5.5 5.5" /></g></svg>
+      </button>
+      <div class="viewer__media">
+        <img class="viewer__image" alt="" draggable="false" />
+        <p class="viewer__status" role="status"></p>
+      </div>
+      <button class="viewer__button viewer__prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 12H5M10.5 6.5 5 12l5.5 5.5" /></svg>
+      </button>
+      <p class="viewer__caption" aria-live="polite">
+        <span class="viewer__title"></span>
+        <span class="viewer__meta"></span>
+      </p>
+      <button class="viewer__button viewer__next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" /></svg>
+      </button>
+    </dialog>
+  </body>
+</html>

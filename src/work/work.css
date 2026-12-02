@@ -1,0 +1,509 @@
+/* Selected work.
+   Without motion or WebGL: rows of photos by group. With them (.is-live): a
+   wide-angle wall drawn on a canvas over the same links. */
+
+.work {
+  /* The wall's own paper. --mood (0 to 1, set while scrolling) blends to it. */
+  --work-bg: #f3f4f7;
+  --work-corner: var(--cobalt);
+}
+
+.work__pin {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.6svh, 30px);
+  padding-block: clamp(48px, 9svh, 96px);
+}
+
+/* A quiet label, so the hero headline stays the only very large text. */
+.work__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline: var(--gutter);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.work__head h2 {
+  margin-right: auto;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.work__count {
+  flex: none;
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.work__track {
+  display: grid;
+  gap: clamp(40px, 8vh, 80px);
+  padding-inline: var(--gutter);
+}
+
+.work__group h3 {
+  margin: 0 0 18px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+
+/* Each photo takes width in proportion to its shape, so a row has one height. */
+.work__group ul {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.shot {
+  flex: var(--r) 1 0;
+  min-width: 0;
+}
+
+.shot figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.shot__open {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+}
+
+.shot__frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8eaef;
+}
+
+.shot__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--r);
+  object-fit: cover;
+}
+
+.shot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.shot__by {
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.work:not(.is-live) .work__count,
+.work:not(.is-live) .work__progress {
+  display: none;
+}
+
+.work__progress {
+  height: 2px;
+  margin-inline: var(--gutter);
+  background: var(--line);
+}
+
+.work__progress span {
+  display: block;
+  height: 100%;
+  background: var(--work-corner);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+/* Live: the wall fills the screen edge to edge. */
+.work.is-live {
+  --edge-inset: clamp(10px, 1.3vw, 20px);
+  --wall-bg: color-mix(in oklab, var(--paper), var(--work-bg) calc(var(--mood, 0) * 100%));
+
+  background: var(--wall-bg);
+}
+
+.work.is-live .work__pin {
+  position: relative;
+  height: 100svh;
+  padding: 0;
+}
+
+/* The paper is painted inside the stage too: a pinned section is its own
+   blending group, and the edge print can only invert against what is in it. */
+.work.is-live .work__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--wall-bg);
+}
+
+/* Film-edge print: sideways mono capitals up both screen edges, reading upward,
+   white inverted over whatever passes beneath. No boxes. Strips are as long as
+   the screen is tall and turned a quarter turn about their top left corner. */
+.edge,
+.work.is-live .work__head {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: rotate(-90deg);
+  transform-origin: 0 0;
+}
+
+.edge {
+  top: 100%;
+  height: 1.2em;
+}
+
+.edge--left {
+  left: var(--edge-inset);
+}
+
+.edge--right {
+  left: calc(100% - var(--edge-inset) - 1.2em);
+}
+
+.edge > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.edge__mark {
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.edge__mark.is-cleared {
+  opacity: 0;
+}
+
+.edge__label {
+  font-weight: 650;
+  opacity: 0;
+}
+
+/* The hint is the last mark on the right strip, at the top of the screen. */
+.edge .edge__hint {
+  right: var(--edge-inset);
+  left: auto;
+  transition: opacity 0.5s ease;
+}
+
+.edge__hint.is-gone {
+  opacity: 0;
+}
+
+/* The heading is the first mark on the left strip, at the bottom of the screen. */
+.work.is-live .work__head {
+  top: calc(100% - var(--edge-inset));
+  left: var(--edge-inset);
+  display: flex;
+  gap: 1.6em;
+  padding: 0;
+  border: 0;
+}
+
+.work.is-live .work__head h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 650;
+  letter-spacing: inherit;
+}
+
+.work.is-live .work__count {
+  color: inherit;
+  font-size: inherit;
+}
+
+.work.is-live .work__count::before {
+  content: '▸ ';
+}
+
+/* Progress: a hairline along the bottom edge of the screen. */
+.work.is-live .work__progress {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.work__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The links stay for keyboards and screen readers; the canvas shows the photos. */
+.work.is-live .work__track {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.work.has-cursor .work__viewport {
+  cursor: none;
+}
+
+/* Full-bleed paper, edges a touch darker like a lens falloff. */
+.work.is-live .work__viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 90% at 50% 50%, transparent 55%, rgb(13 15 20 / 0.05) 100%);
+  opacity: var(--mood, 0);
+}
+
+.work__canvas {
+  /* Sideways drags pan the wall; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+}
+
+.work.is-live:not(.has-cursor) .work__viewport {
+  cursor: grab;
+}
+
+.work.is-live:not(.has-cursor) .work__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Keyboard focus mark, in viewport pixels. */
+.work__focus {
+  --corner: var(--work-corner);
+
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.work__focus.is-shown {
+  opacity: 1;
+}
+
+.work__focus {
+  --stroke: 3px;
+}
+
+@media (max-width: 760px) {
+  .work__head h2 {
+    font-size: 1.05rem;
+  }
+
+  .work__group ul {
+    flex-direction: column;
+  }
+
+  .shot {
+    flex: none;
+    width: 100%;
+  }
+
+}
+
+/* The copy that flies between the section and the viewer. */
+.morph-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: #0b0c10;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.morph {
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.morph img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  transform-origin: 0 0;
+}
+
+/* Viewer */
+
+/* The background also fills the reserved scrollbar space beside the viewer. */
+html.viewer-open {
+  overflow: hidden;
+  background: #0b0c10;
+}
+
+.viewer {
+  --cursor-tone: light;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 2vw, 28px);
+  border: 0;
+  background: #0b0c10;
+  color: #f2f3f7;
+}
+
+.viewer::backdrop {
+  background: transparent;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    '. . close'
+    'media media media'
+    'prev caption next';
+  align-items: center;
+  gap: 12px;
+}
+
+/* While the photo flies in, the viewer is laid out but shows nothing; the copy does. */
+.viewer.is-arriving {
+  background: transparent;
+}
+
+.viewer.is-arriving .viewer__media {
+  visibility: hidden;
+}
+
+.viewer.is-arriving .viewer__button,
+.viewer.is-arriving .viewer__caption {
+  opacity: 0;
+  transition: none;
+}
+
+.viewer :focus-visible {
+  outline-color: #8ea2ff;
+}
+
+.viewer__button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid #353844;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition:
+    opacity 0.35s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.viewer__button:hover {
+  border-color: #6c7183;
+  background: #1a1c24;
+}
+
+.viewer__button:active {
+  background: #262935;
+}
+
+.viewer__close {
+  grid-area: close;
+}
+
+.viewer__prev {
+  grid-area: prev;
+}
+
+.viewer__next {
+  grid-area: next;
+}
+
+.viewer__media {
+  grid-area: media;
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer__image:not([src]) {
+  visibility: hidden;
+}
+
+.viewer__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #a8adbd;
+  pointer-events: none;
+}
+
+.viewer__status:empty {
+  display: none;
+}
+
+.viewer__caption {
+  grid-area: caption;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  transition: opacity 0.35s ease;
+}
+
+.viewer__meta {
+  color: #a8adbd;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}

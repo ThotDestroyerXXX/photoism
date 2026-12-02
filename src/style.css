@@ -1,0 +1,577 @@
+:root {
+  --paper: #f7f8fa;
+  --ink: #0d0f14;
+  --grey: #5b6270;
+  --line: #dde0e6;
+  --cobalt: #2447e5;
+  --gutter: clamp(14px, 2.6vw, 40px);
+  --sans: 'Geist Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+section:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Camera controls only exist once the script is running. */
+html:not(.js) .js-only {
+  display: none;
+}
+
+/* Loading screen: focus corners close in as files arrive. */
+
+:root {
+  /* Keeps the page from shifting when scrolling is unlocked. */
+  scrollbar-gutter: stable;
+}
+
+html.loading {
+  overflow: hidden;
+}
+
+.loader {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  place-content: center;
+  justify-items: center;
+  gap: 60px;
+  background: var(--paper);
+}
+
+html.loading .loader {
+  display: grid;
+}
+
+.loader__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__corners {
+  --corner: var(--ink);
+
+  position: absolute;
+  inset: calc((1 - var(--progress, 0)) * -48px);
+  transition: inset 0.35s ease;
+}
+
+.loader.is-locked .loader__corners {
+  --corner: var(--cobalt);
+}
+
+.loader p {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(60px, 9svh, 84px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand svg {
+  color: var(--cobalt);
+}
+
+.bar nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.bar nav a {
+  padding: 10px 0;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.bar nav a:hover,
+.bar nav a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.hero__main {
+  display: grid;
+  grid-template-rows: minmax(300px, 1fr) auto;
+  gap: clamp(16px, 2.6svh, 30px);
+}
+
+/* Stage: a soft photo, and a sharp copy clipped to the focus square. */
+
+.stage {
+  --size: clamp(150px, 26vmin, 300px);
+  --w: var(--size);
+  --h: var(--size);
+  --zoom: 1.05;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px;
+  background: #cfd3da;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage__layers,
+.stage__soft,
+.stage__sharp,
+.flash {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__layers img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom));
+}
+
+.stage__soft img {
+  filter: blur(14px) saturate(0.2);
+}
+
+.stage__soft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(247 248 250 / 0.54);
+}
+
+.stage__sharp {
+  clip-path: inset(
+    calc(var(--y) - var(--h) / 2) calc(100% - var(--x) - var(--w) / 2) calc(100% - var(--y) - var(--h) / 2)
+      calc(var(--x) - var(--w) / 2)
+  );
+}
+
+.lens {
+  --corner: var(--cobalt);
+
+  position: absolute;
+  top: calc(var(--y) - var(--h) / 2);
+  left: calc(var(--x) - var(--w) / 2);
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+  filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.95));
+}
+
+.is-hunting .lens {
+  --corner: #fff;
+
+  filter: drop-shadow(0 0 2px rgb(13 15 20 / 0.55));
+}
+
+/* --arm and --stroke let smaller marks, like the custom cursor, share the shape. */
+.focus-corners i {
+  --s: var(--stroke, 3px);
+
+  position: absolute;
+  width: var(--arm, 26px);
+  height: var(--arm, 26px);
+  border: 0 solid var(--corner);
+  transition: border-color 0.18s ease;
+}
+
+.focus-corners i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: var(--s) 0 0 var(--s);
+}
+
+.focus-corners i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: var(--s) var(--s) 0 0;
+}
+
+.focus-corners i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 var(--s) var(--s) 0;
+}
+
+.focus-corners i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 var(--s) var(--s);
+}
+
+/* The site cursor: focus corners trailing an exact dot. Only for mice and trackpads, set by script. */
+html.has-custom-cursor,
+html.has-custom-cursor *,
+html.has-custom-cursor *::before,
+html.has-custom-cursor *::after,
+html.has-custom-cursor ::backdrop {
+  cursor: none !important;
+}
+
+.cursor {
+  --tone: var(--cobalt);
+  --halo: rgb(255 255 255 / 0.95);
+
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Over photos and dark or cobalt ground. Sections opt in with --cursor-tone: light. */
+.cursor.is-light {
+  --tone: #fff;
+  --halo: rgb(13 15 20 / 0.7);
+}
+
+.cursor__frame {
+  --corner: var(--tone);
+  --stroke: 2px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.2px var(--halo));
+  transition: opacity 0.2s ease;
+}
+
+.cursor__frame.is-shown {
+  opacity: 1;
+}
+
+.cursor.is-disabled .cursor__frame.is-shown {
+  opacity: 0.4;
+}
+
+.cursor__point {
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+  opacity: 0;
+  filter: drop-shadow(0 0 1.2px var(--halo));
+  transition:
+    opacity 0.2s ease,
+    width 0.15s ease,
+    height 0.15s ease,
+    top 0.15s ease,
+    left 0.15s ease,
+    border-radius 0.15s ease,
+    scale 0.12s ease;
+}
+
+.cursor__point.is-shown {
+  opacity: 1;
+}
+
+/* Over a field the dot becomes a caret the height of its text. */
+.cursor.is-typing .cursor__point {
+  top: calc(var(--caret, 20px) / -2);
+  left: -1px;
+  width: 2px;
+  height: var(--caret, 20px);
+  border-radius: 1px;
+}
+
+.cursor.is-pressed .cursor__point {
+  scale: 0.6;
+}
+
+.flash {
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage__missing {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  background: #e8eaef;
+  color: var(--grey);
+}
+
+.stage.is-missing .stage__missing {
+  display: grid;
+}
+
+.shutter {
+  position: absolute;
+  right: clamp(14px, 2vw, 26px);
+  bottom: clamp(14px, 2vw, 26px);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgb(13 15 20 / 0.2),
+    0 2px 14px rgb(13 15 20 / 0.35);
+}
+
+.hint {
+  position: absolute;
+  bottom: clamp(14px, 2vw, 26px);
+  left: clamp(14px, 2vw, 26px);
+  max-width: calc(100% - 120px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(247 248 250 / 0.92);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  pointer-events: none;
+}
+
+.hint__touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hint__mouse {
+    display: none;
+  }
+
+  .hint__touch {
+    display: inline;
+  }
+}
+
+.shutter:focus-visible {
+  outline: 3px solid var(--cobalt);
+  box-shadow: 0 0 0 9px #fff;
+}
+
+.shutter::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #fff;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.shutter:hover::after {
+  background: var(--cobalt);
+}
+
+.shutter:active::after {
+  transform: scale(0.84);
+}
+
+.shutter[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.shutter[aria-disabled='true']::after {
+  transform: scale(0.7);
+}
+
+/* Photo label, on the stage so the photo gets the height. */
+
+.meta {
+  position: absolute;
+  top: clamp(14px, 2vw, 26px);
+  left: clamp(14px, 2vw, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgb(247 248 250 / 0.92);
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  pointer-events: none;
+}
+
+.meta__category {
+  color: var(--ink);
+}
+
+/* Caption: headline on one line, action beside it. */
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px var(--gutter);
+}
+
+h1 {
+  /* The headline is about 11.2em wide; the divisor leaves a little slack. */
+  font-size: min(5.5rem, (100vw - 3 * var(--gutter) - 180px) / 11.6);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.cta:hover {
+  background: #1a36b8;
+}
+
+.cta:active {
+  background: #132a93;
+}
+
+.cta svg {
+  transition: transform 0.25s ease;
+}
+
+.cta:hover svg,
+.cta:focus-visible svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: calc((100vw - 2 * var(--gutter)) / 11.6);
+  }
+
+  .shutter {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

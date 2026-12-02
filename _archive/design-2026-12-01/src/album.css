@@ -1,0 +1,438 @@
+/*
+ * The table and album. The plain rules are the still layout (no JavaScript or
+ * reduced motion): pages in normal flow. `.scene-3d` turns them into the book.
+ */
+
+.table {
+  position: relative;
+  padding: clamp(2rem, 8vw, 6rem) var(--margin);
+  background: #a9764a url('/table/oak.jpg') repeat;
+  background-size: 34rem;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 24rem));
+  justify-content: center;
+  gap: 1.5rem 0;
+}
+
+.leaf {
+  display: contents;
+}
+
+.book__board,
+.props {
+  display: none;
+}
+
+/* Pages */
+
+.page {
+  display: grid;
+  gap: 4%;
+  aspect-ratio: 3 / 4;
+  padding: 7%;
+  background-color: #f1e8d4;
+  box-shadow: calc(var(--lx) * -10px) calc(var(--ly) * -10px + 3px) 18px rgb(40 20 6 / 0.35);
+}
+
+.page--left {
+  background-image: linear-gradient(to left, rgb(90 60 25 / 0.28), rgb(90 60 25 / 0.06) 6%, transparent 18%);
+}
+
+.page--right {
+  background-image: linear-gradient(to right, rgb(90 60 25 / 0.28), rgb(90 60 25 / 0.06) 6%, transparent 18%);
+}
+
+.page--one {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.page--three {
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+}
+
+/* The first of three takes the whole top row, or a tall column on some pages. */
+.page--three:not(.page--tall) > .mount:first-child {
+  grid-column: 1 / -1;
+}
+
+.page--tall > .mount:first-child {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+/* Prints held by corner mounts */
+
+.mount {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  border: 0;
+  background: #fffdf8;
+  box-shadow:
+    0 1px 1px rgb(40 20 6 / 0.4),
+    calc(var(--lx) * -4px) calc(var(--ly) * -4px + 1px) 7px rgb(40 20 6 / 0.3);
+  rotate: var(--tilt);
+  cursor: zoom-in;
+  transition:
+    scale 0.25s ease,
+    rotate 0.25s ease;
+}
+
+.mount img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #d9ceb6;
+  font: 0.75rem/1.3 system-ui, sans-serif;
+}
+
+.mount:hover,
+.mount:focus-visible {
+  scale: 1.03;
+  rotate: 0deg;
+}
+
+.mount:focus-visible {
+  outline: 3px solid #4a2a12;
+  outline-offset: 5px;
+}
+
+.mount__corners {
+  --corner: clamp(10px, 1.5vw, 20px);
+  --paper-tab: #3b2718;
+
+  position: absolute;
+  inset: -3px;
+  background:
+    linear-gradient(135deg, var(--paper-tab) 50%, transparent 50%) top left,
+    linear-gradient(225deg, var(--paper-tab) 50%, transparent 50%) top right,
+    linear-gradient(45deg, var(--paper-tab) 50%, transparent 50%) bottom left,
+    linear-gradient(315deg, var(--paper-tab) 50%, transparent 50%) bottom right;
+  background-size: var(--corner) var(--corner);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Leather cover */
+
+.cover {
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  background: #3d2412 url('/table/leather.jpg') repeat;
+  background-size: 16rem;
+  container-type: inline-size;
+}
+
+.cover__title {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 2px dashed rgb(222 190 140 / 0.45);
+  border-radius: 6px;
+  color: #d9b778;
+  font: italic 400 17cqw / 1 var(--serif);
+  text-shadow:
+    0 -1px 0 rgb(0 0 0 / 0.65),
+    0 1px 0 rgb(255 225 175 / 0.3);
+}
+
+/* The scene: board on the wall, album on the table */
+
+.scene-3d .scene {
+  height: 640svh;
+}
+
+.scene-3d .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 24rem;
+  overflow: clip;
+  perspective: 1800px;
+  perspective-origin: 50% 35%;
+  background: radial-gradient(120% 100% at 30% 0%, #f3eee4, var(--wall) 60%, #d6cdbd);
+}
+
+.scene-3d .wall {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  background: none;
+}
+
+.scene-3d .table {
+  --page: min(34vw, 41vh);
+  --page: min(34vw, 41svh);
+
+  position: absolute;
+  top: 30%;
+  left: -15%;
+  width: 130%;
+  height: 100%;
+  padding: 0;
+  transform-origin: 50% 0;
+  box-shadow:
+    0 -3px 0 #d3a878,
+    0 -14px 30px rgb(50 30 14 / 0.4);
+  visibility: hidden;
+}
+
+/* Light falling across the table, and the dimmer far edge. */
+.scene-3d .table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(40 20 6 / 0.3), transparent 22%),
+    radial-gradient(70% 80% at 40% 30%, rgb(255 236 205 / 0.18), rgb(30 14 4 / 0.32));
+}
+
+.scene-3d .book-holder {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  perspective: 2600px;
+}
+
+.scene-3d .book {
+  position: relative;
+  display: block;
+  width: calc(var(--page) * 2);
+  height: calc(var(--page) * 4 / 3);
+  margin-left: calc(var(--page) * -1);
+  transform-style: preserve-3d;
+}
+
+.scene-3d .book__board {
+  position: absolute;
+  display: block;
+  top: -2.5%;
+  bottom: -2.5%;
+  width: 52.5%;
+  background: #3d2412 url('/table/leather.jpg') repeat;
+  background-size: 16rem;
+  box-shadow: calc(var(--lx) * -26px) calc(var(--ly) * -26px + 10px) 34px rgb(30 14 4 / 0.55);
+  transform: translateZ(-2px);
+}
+
+.scene-3d .book__board--left {
+  left: -2.5%;
+  border-radius: 10px 0 0 10px;
+}
+
+.scene-3d .book__board--right {
+  right: -2.5%;
+  border-radius: 0 10px 10px 0;
+}
+
+.scene-3d .page {
+  position: absolute;
+  top: 0;
+  width: var(--page);
+  height: 100%;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+
+.scene-3d .page--base {
+  left: 0;
+}
+
+.scene-3d .leaf {
+  --shade: 0;
+
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.scene-3d .leaf > .page {
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+}
+
+.scene-3d .leaf > .page:last-child {
+  transform: rotateY(180deg);
+}
+
+/* Shading while a page is in the air. */
+.scene-3d .leaf > .page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(45 24 8);
+  opacity: var(--shade);
+  pointer-events: none;
+}
+
+/*
+ * Browsers hit-test flat 3D layers unreliably, so only the prints take clicks.
+ * Prints on pages that are not showing are inert, which removes them as well.
+ */
+.scene-3d .table,
+.scene-3d .book-holder,
+.scene-3d .book,
+.scene-3d .book__board,
+.scene-3d .leaf,
+.scene-3d .page {
+  pointer-events: none;
+}
+
+.scene-3d .mount {
+  pointer-events: auto;
+}
+
+/* Props */
+
+.scene-3d .props {
+  display: block;
+}
+
+.prop {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.prop--camera {
+  top: 3%;
+  right: 15%;
+  width: min(15vw, 22vh);
+  rotate: 6deg;
+  filter: drop-shadow(calc(var(--lx) * -16px) calc(var(--ly) * -16px + 8px) 10px rgb(30 14 4 / 0.55));
+}
+
+.prop--print {
+  width: min(11vw, 18vh);
+  padding: 5px 5px 18px;
+  background: #fffdf8;
+  box-shadow: calc(var(--lx) * -8px) calc(var(--ly) * -8px + 3px) 12px rgb(30 14 4 / 0.45);
+}
+
+.prop--print-a {
+  top: 14%;
+  left: 16%;
+  rotate: -14deg;
+}
+
+.prop--print-b {
+  top: 38%;
+  left: 17.5%;
+  rotate: 9deg;
+}
+
+.prop--pin {
+  width: 22px;
+  filter: drop-shadow(calc(var(--lx) * -5px) calc(var(--ly) * -5px + 2px) 2px rgb(30 14 4 / 0.6));
+}
+
+.prop--pin-a {
+  top: 33%;
+  right: 19%;
+}
+
+.prop--pin-b {
+  top: 37%;
+  right: 17%;
+}
+
+/* Enlarged photo */
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.lightbox::backdrop {
+  background: rgb(22 12 5 / 0.9);
+}
+
+.lightbox__photo {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  padding: clamp(5px, 0.8vw, 12px);
+  background: #fffdf8;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.55);
+  cursor: zoom-out;
+}
+
+.lightbox__close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 253 248 / 0.4);
+  border-radius: 50%;
+  background: rgb(22 12 5 / 0.7);
+  color: #fffdf8;
+  cursor: pointer;
+}
+
+.lightbox__close:hover {
+  background: #fffdf8;
+  color: #1c1008;
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid #fffdf8;
+  outline-offset: 3px;
+}
+
+.has-lightbox {
+  overflow: hidden;
+}
+
+/* Phones and tall screens: one page fills the width. */
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .book {
+    grid-template-columns: minmax(0, 24rem);
+  }
+
+  .scene-3d .scene {
+    height: 900svh;
+  }
+
+  .scene-3d .table {
+    --page: min(82vw, 46vh);
+    --page: min(82vw, 46svh);
+  }
+
+  .scene-3d .props {
+    display: none;
+  }
+}

@@ -1,0 +1,361 @@
+/* How we get the shot.
+   Without motion or WebGL: the four steps on cobalt. With them (.is-live): a
+   pinned, full-screen viewfinder drawn on a canvas, over the same steps. */
+
+.process {
+  --cursor-tone: light;
+
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.process :focus-visible {
+  outline-color: currentColor;
+}
+
+.process__pin {
+  display: grid;
+  gap: clamp(28px, 5svh, 56px);
+  padding: clamp(48px, 9svh, 96px) var(--gutter);
+}
+
+/* A quiet label, so the hero headline stays the only very large text. */
+.process__head {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, currentColor 40%, transparent);
+}
+
+.process__head h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 7svh, 72px) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.step figure {
+  order: -1;
+  margin: 0 0 10px;
+}
+
+.step img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.step h3 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.step p {
+  max-width: 36ch;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.step .step__num,
+.step .step__detail {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+@media (max-width: 760px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Live: a pinned stage, drawn on a canvas, with the step text over it. */
+
+.process.is-live {
+  /* How far the viewfinder's hairline sits in from the screen edge. */
+  --inset: clamp(12px, 1.8vw, 26px);
+  /* Space between the hairline and what sits inside it. */
+  --pad: clamp(14px, 2vw, 26px);
+
+  background: var(--paper);
+}
+
+.process.is-live .process__pin {
+  position: relative;
+  display: block;
+  height: 100svh;
+  padding: 0;
+  overflow: clip;
+}
+
+.process.is-live .process__stage {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  cursor: crosshair;
+}
+
+.process__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* The heading stays for screen readers; the photo takes the screen. */
+.process.is-live .process__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.process.is-live .process__steps {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--inset) + var(--pad) + 8px);
+  left: calc(var(--inset) + var(--pad));
+  display: block;
+  width: min(36vw, 460px);
+  pointer-events: none;
+}
+
+.process.is-live .step {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  gap: 12px;
+  opacity: 0;
+  transform-origin: 0% 100%;
+}
+
+.process.is-live .step h3 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* The photos stay for assistive technology; the canvas shows them. */
+.process.is-live .step figure {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.process__hud {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.readout {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+/* The viewfinder: a hairline inset from the screen edge, with the readouts inside it. */
+
+.finder {
+  position: absolute;
+  inset: var(--inset);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 6px;
+  color: #fff;
+  opacity: 0;
+}
+
+.finder__marks,
+.finder__af,
+.finder__grid {
+  position: absolute;
+  inset: 0;
+}
+
+.finder__count,
+.finder__settings,
+.finder__frame,
+.finder__grade {
+  position: absolute;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.finder__count {
+  top: var(--pad);
+  left: var(--pad);
+}
+
+.finder__mm {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+}
+
+.finder__settings {
+  top: calc(var(--pad) + clamp(2rem, 4.4vw, 4rem) + 10px);
+  right: var(--pad);
+}
+
+.finder__frame {
+  right: var(--pad);
+  bottom: var(--pad);
+}
+
+.finder__point {
+  --corner: #fff;
+  --arm: 7px;
+  --stroke: 1.5px;
+
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  opacity: 0.35;
+  translate: -50% -50%;
+}
+
+.finder__point.is-hit {
+  --corner: var(--cobalt);
+
+  opacity: 1;
+  filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.95));
+}
+
+.finder__lock {
+  --corner: var(--cobalt);
+  --stroke: 3px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.95));
+  transition: opacity 0.15s ease;
+}
+
+.finder__lock.is-shown {
+  opacity: 1;
+}
+
+/* Plan: rule-of-thirds lines that draw on from the edges. --draw is 0 to 1. */
+.finder__grid i {
+  position: absolute;
+  background: rgb(255 255 255 / 0.45);
+}
+
+.finder__grid i:nth-child(-n + 2) {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: scaleY(var(--draw, 0));
+}
+
+.finder__grid i:nth-child(n + 3) {
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform: scaleX(var(--draw, 0));
+}
+
+.finder__grid i:nth-child(1) {
+  left: 33.333%;
+  transform-origin: top;
+}
+
+.finder__grid i:nth-child(2) {
+  left: 66.667%;
+  transform-origin: bottom;
+}
+
+.finder__grid i:nth-child(3) {
+  top: 33.333%;
+  transform-origin: left;
+}
+
+.finder__grid i:nth-child(4) {
+  top: 66.667%;
+  transform-origin: right;
+}
+
+/* Edit: a label riding the grade line, graded to its left and flat to its right. */
+.finder__grade {
+  top: 40%;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  text-shadow: 0 0 8px rgb(13 15 20 / 0.6);
+  translate: -50% 0;
+  opacity: 0;
+}
+
+.finder__grade span:first-child {
+  text-align: right;
+}
+
+/* Portrait screens: the text spans the frame; readouts shrink. */
+@media (max-aspect-ratio: 1/1) {
+  .process.is-live .process__steps {
+    right: calc(var(--inset) + var(--pad));
+    width: auto;
+  }
+
+  .process.is-live .step h3 {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .process.is-live .step p {
+    font-size: 0.95rem;
+  }
+
+  .finder__mm {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .finder__settings {
+    top: calc(var(--pad) + clamp(1.6rem, 7vw, 2.4rem) + 8px);
+  }
+
+  .finder__frame {
+    display: none;
+  }
+}

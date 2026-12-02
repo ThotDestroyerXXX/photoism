@@ -1,0 +1,407 @@
+:root {
+  --paper: #f7f4ec;
+  --ink: #141311;
+  --wall: #e6dfd2;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --lx: -0.5;
+  --ly: -0.8;
+  --frame: clamp(16px, 4.6vmin, 56px);
+  --margin: clamp(6px, 2.6vmin, 32px);
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--wall);
+  font-family: var(--serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The light. --lx and --ly run from -1 (left, top) to 1 (right, bottom).
+ * Every shadow falls away from it; light.ts moves it with the pointer.
+ */
+.wall {
+  height: 100vh;
+  height: 100svh;
+  min-height: 24rem;
+  padding: var(--margin);
+  overflow: clip;
+  background: radial-gradient(120% 100% at 30% 0%, #f3eee4, var(--wall) 60%, #d6cdbd);
+}
+
+/* The board: a thick frame standing off the wall */
+
+.board {
+  position: relative;
+  height: 100%;
+  padding: var(--frame);
+  box-shadow:
+    calc(var(--lx) * -3px) calc(var(--ly) * -3px + 1px) 0 #3a2012,
+    calc(var(--lx) * -6px) calc(var(--ly) * -6px + 2px) 0 #2a160b,
+    calc(var(--lx) * -9px) calc(var(--ly) * -9px + 3px) 0 #1d0e07,
+    calc(var(--lx) * -18px) calc(var(--ly) * -18px + 8px) 30px rgb(50 30 14 / 0.45),
+    0 0 6px rgb(50 30 14 / 0.3);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Four mitred rails, each lit according to the side it faces. */
+.rail {
+  position: absolute;
+  background-size:
+    100% 100%,
+    20rem 20rem;
+}
+
+.rail--top,
+.rail--bottom {
+  left: 0;
+  right: 0;
+  height: var(--frame);
+}
+
+.rail--left,
+.rail--right {
+  top: 0;
+  bottom: 0;
+  width: var(--frame);
+}
+
+.rail--top {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--frame)) 100%, var(--frame) 100%);
+  background-image:
+    linear-gradient(to bottom, rgb(255 226 190 / 0.45), rgb(255 226 190 / 0.12) 22%, transparent 45%, transparent 68%, rgb(0 0 0 / 0.55)),
+    url('/board/wood-h.jpg');
+  filter: brightness(calc(1.35 - var(--ly) * 0.3));
+}
+
+.rail--bottom {
+  bottom: 0;
+  clip-path: polygon(var(--frame) 0, calc(100% - var(--frame)) 0, 100% 100%, 0 100%);
+  background-image:
+    linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 35%, transparent 70%, rgb(255 226 190 / 0.35)),
+    url('/board/wood-h.jpg');
+  filter: brightness(calc(1.35 + var(--ly) * 0.3));
+}
+
+.rail--left {
+  left: 0;
+  clip-path: polygon(0 0, 100% var(--frame), 100% calc(100% - var(--frame)), 0 100%);
+  background-image:
+    linear-gradient(to right, rgb(255 226 190 / 0.4), rgb(255 226 190 / 0.1) 22%, transparent 45%, transparent 68%, rgb(0 0 0 / 0.55)),
+    url('/board/wood-v.jpg');
+  filter: brightness(calc(1.35 - var(--lx) * 0.3));
+}
+
+.rail--right {
+  right: 0;
+  clip-path: polygon(0 var(--frame), 100% 0, 100% 100%, 0 calc(100% - var(--frame)));
+  background-image:
+    linear-gradient(to left, rgb(0 0 0 / 0.5), transparent 35%, transparent 70%, rgb(255 226 190 / 0.3)),
+    url('/board/wood-v.jpg');
+  filter: brightness(calc(1.35 + var(--lx) * 0.3));
+}
+
+/* The recessed cork. Its size drives the layout through cqw and cqh. */
+
+.board__inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  container-type: size;
+  background: #bd8563 url('/board/cork.jpg') repeat;
+  background-size: 30rem;
+}
+
+/* Shadow the raised frame casts onto the cork. */
+.board__inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  box-shadow:
+    inset calc(var(--lx) * -18px) calc(var(--ly) * -18px) 22px rgb(35 18 6 / 0.5),
+    inset 0 0 10px rgb(35 18 6 / 0.55);
+  pointer-events: none;
+}
+
+/* Shader-lit cork, drawn over the flat CSS texture once it is ready. */
+.cork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.cork.is-lit {
+  opacity: 1;
+}
+
+/* Headline note */
+
+.board__centre {
+  position: relative;
+  z-index: 200;
+  /* Let photos underneath the empty area stay reachable. */
+  pointer-events: none;
+}
+
+.note {
+  position: relative;
+  padding: clamp(2rem, 6cqh, 4rem) clamp(1.25rem, 2.5cqw, 2.5rem) clamp(1.75rem, 5cqh, 3.5rem);
+  background:
+    linear-gradient(160deg, #fffefa, var(--paper) 45%, #ebe5d8);
+  box-shadow:
+    calc(var(--lx) * -3px) calc(var(--ly) * -3px + 1px) 3px rgb(40 22 10 / 0.35),
+    calc(var(--lx) * -26px) calc(var(--ly) * -26px + 6px) 34px rgb(40 22 10 / 0.4);
+  rotate: -1deg;
+  text-align: center;
+}
+
+h1 {
+  width: 5.3em;
+  font: 350 clamp(2.5rem, min(7cqw, 12cqh), 7.5rem) / 0.98 var(--serif);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Pins stand proud of the paper, so their shadows fall further. */
+
+.pin {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: clamp(15px, 1.6vw, 26px);
+  height: auto;
+  translate: -50% 0;
+  filter: brightness(1.05)
+    drop-shadow(calc(var(--lx) * -7px) calc(var(--ly) * -7px + 1px) 2px rgb(30 15 5 / 0.55));
+  pointer-events: none;
+}
+
+/* Photos */
+
+/* Out of the grid flow, so the note stays in the true centre. */
+.prints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.print {
+  position: absolute;
+  z-index: var(--z, 1);
+  width: min(calc(var(--w) * 1cqw), calc(var(--w) * 1.6cqh));
+  pointer-events: auto;
+}
+
+.print:hover,
+.print:focus-within {
+  z-index: 100;
+}
+
+.print__drag {
+  cursor: grab;
+  outline: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.print__drag.is-held {
+  cursor: grabbing;
+}
+
+.print__swing {
+  transform-origin: 50% 0.75rem;
+}
+
+/* How far a photo stands off the cork; registered so it can animate. */
+@property --lift {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 10px;
+}
+
+.print__card {
+  --lift: 10px;
+
+  position: relative;
+  padding: clamp(4px, 0.5vw, 9px);
+  padding-bottom: clamp(10px, 1.4vw, 24px);
+  background: #fffdf8;
+  box-shadow:
+    0 1px 2px rgb(40 22 10 / 0.45),
+    calc(var(--lx) * var(--lift) * -1) calc(var(--ly) * var(--lift) * -1 + 2px) calc(var(--lift) * 1.3)
+      rgb(40 22 10 / 0.45);
+  rotate: var(--r);
+  transform-origin: 50% 0.75rem;
+  transition:
+    rotate 0.35s ease,
+    scale 0.35s ease,
+    --lift 0.35s ease;
+}
+
+/* A soft sheen across the paper, brightest on the side facing the light. */
+.print__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 38%, transparent 62%, rgb(30 15 5 / 0.16));
+  opacity: calc(0.75 - var(--lx) * 0.25);
+  pointer-events: none;
+}
+
+.print .pin {
+  top: -0.25rem;
+  z-index: 1;
+}
+
+.print__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ddd8cf;
+  font: 0.75rem/1.3 system-ui, sans-serif;
+  transition: filter 0.35s ease;
+}
+
+.print__drag:focus-visible .print__card {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* Focused photo: lift it off the board and quieten the rest. */
+
+.print__drag:is(:focus-visible, .is-active, .is-held) .print__card {
+  --lift: 30px;
+
+  rotate: 0deg;
+  scale: 1.1;
+}
+
+.prints:has(.print__drag:is(:focus-visible, .is-active, .is-held))
+  .print__drag:not(:focus-visible, .is-active, .is-held)
+  .print__photo {
+  filter: saturate(0.5) brightness(0.85);
+}
+
+@media (hover: hover) {
+  .print__drag:hover .print__card {
+    --lift: 30px;
+
+    rotate: 0deg;
+    scale: 1.1;
+  }
+
+  .prints:has(.print__drag:hover) .print__drag:not(:hover) .print__photo {
+    filter: saturate(0.5) brightness(0.85);
+  }
+}
+
+/* Arrangement around the note (wide screens) */
+
+.print--1 { --w: 11; left: 3%; top: 4%; }
+.print--2 { --w: 15; left: 16%; top: 5%; }
+.print--3 { --w: 11; right: 3%; top: 5%; }
+.print--4 { --w: 15; left: 2%; top: 40%; }
+.print--5 { --w: 11; left: 72%; top: 33%; }
+.print--6 { --w: 16; left: 52%; bottom: 4%; }
+.print--7 { --w: 14; left: 33%; top: 3%; }
+.print--8 { --w: 11; left: 6%; bottom: 3%; }
+.print--9 { --w: 10; left: 27%; bottom: 4%; }
+.print--10 { --w: 15; left: 77%; bottom: 5%; }
+.print--11 { --w: 14; left: 50%; top: 6%; }
+.print--12 { --w: 13; right: 2%; top: 43%; }
+.print--13 { --w: 10; left: 69%; top: 3%; }
+.print--14 { --w: 11; left: 17%; top: 36%; }
+
+/* Narrow or tall screens: eight photos above and below the note */
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .print {
+    width: min(calc(var(--w) * 1cqw), calc(var(--w) * 0.5cqh));
+  }
+
+  .print:nth-child(n + 9) {
+    display: none;
+  }
+
+  .print--1 { --w: 34; left: 4%; top: 2%; }
+  .print--2 { --w: 48; left: auto; right: 4%; top: 3%; }
+  .print--3 { --w: 26; right: 7%; top: 20%; }
+  .print--4 { --w: 46; left: 3%; top: auto; bottom: 18%; }
+  .print--5 { --w: 30; left: auto; right: 4%; top: auto; bottom: 16%; }
+  .print--6 { --w: 46; left: 5%; bottom: 2%; }
+  .print--7 { --w: 38; left: 22%; top: 20%; }
+  .print--8 { --w: 26; left: 58%; bottom: 1%; }
+
+  .note {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+
+  h1 {
+    width: 6em;
+  }
+}
+
+/* Hold the board's contents back until the intro takes over. */
+
+.intro .board__centre,
+.intro .prints {
+  opacity: 0;
+}
+
+/* Short, wide screens: keep the headline on two lines. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  h1 {
+    width: 6.4em;
+  }
+}

@@ -1,0 +1,320 @@
+/* Selected work: a film strip. By default a native sideways scroller. */
+
+.work__pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.6svh, 30px);
+  padding-block: clamp(48px, 9svh, 96px);
+}
+
+/* A quiet label, so the hero headline stays the only very large text. */
+.work__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-inline: var(--gutter);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.work__head h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.work__count {
+  flex: none;
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.work__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.work__track {
+  /* Height of every photo. */
+  --h: min(62svh, 52vw);
+
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.4vw, 56px);
+  width: max-content;
+  padding: 14px var(--gutter);
+}
+
+.work__group,
+.work__group ul {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.work__group h3 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.4vw, 4rem);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+}
+
+.shot {
+  scroll-snap-align: center;
+}
+
+.shot figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.shot__open {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+}
+
+.shot__frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8eaef;
+}
+
+.shot__frame img {
+  width: calc(var(--h) * var(--r));
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--r);
+  object-fit: cover;
+}
+
+/* The zero width keeps a long caption from widening its photo. */
+.shot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  width: 0;
+  min-width: 100%;
+  margin-top: 16px;
+  font-size: 0.92rem;
+}
+
+.shot__by {
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.shot__corners {
+  --corner: var(--cobalt);
+
+  position: absolute;
+  inset: -9px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.07);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Focus: only once the script is tracking which photo is centred. */
+.work.is-ready .shot img {
+  opacity: 0.8;
+  filter: blur(3px) saturate(0.5);
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+.work.is-ready .shot.is-active img {
+  opacity: 1;
+  filter: none;
+}
+
+.shot.is-active .shot__corners {
+  opacity: 1;
+  transform: none;
+}
+
+.work__progress {
+  height: 2px;
+  margin-inline: var(--gutter);
+  background: var(--line);
+}
+
+.work__progress span {
+  display: block;
+  height: 100%;
+  background: var(--cobalt);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+/* Pinned: page scroll drives the strip sideways. */
+.work.is-pinned .work__pin {
+  height: 100svh;
+  padding-block: 20px;
+}
+
+.work.is-pinned .work__viewport {
+  overflow: clip;
+  scroll-snap-type: none;
+}
+
+.work.is-pinned .work__track {
+  padding-inline: 0;
+}
+
+@media (max-width: 760px) {
+  .work__track {
+    --h: min(100vw, 58svh);
+  }
+
+  /* Wide photos fit the screen, so heights differ on phones. */
+  .shot__frame img {
+    width: min(80vw, var(--h) * var(--r));
+  }
+
+  .work__track {
+    gap: 18px;
+  }
+
+  .work__head h2 {
+    font-size: 1.05rem;
+  }
+
+  /* Vertical, so the group word does not push photos off the screen. */
+  .work__group h3 {
+    font-size: clamp(1.4rem, 6.4vw, 1.7rem);
+    line-height: 1.1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+/* Viewer */
+
+/* The background also fills the reserved scrollbar space beside the viewer. */
+html.viewer-open {
+  overflow: hidden;
+  background: #0b0c10;
+}
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 2vw, 28px);
+  border: 0;
+  background: #0b0c10;
+  color: #f2f3f7;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    '. . close'
+    'media media media'
+    'prev caption next';
+  align-items: center;
+  gap: 12px;
+}
+
+.viewer :focus-visible {
+  outline-color: #8ea2ff;
+}
+
+.viewer__button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid #353844;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.viewer__button:hover {
+  border-color: #6c7183;
+  background: #1a1c24;
+}
+
+.viewer__button:active {
+  background: #262935;
+}
+
+.viewer__close {
+  grid-area: close;
+}
+
+.viewer__prev {
+  grid-area: prev;
+}
+
+.viewer__next {
+  grid-area: next;
+}
+
+.viewer__media {
+  grid-area: media;
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer__image:not([src]) {
+  visibility: hidden;
+}
+
+.viewer__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #a8adbd;
+  pointer-events: none;
+}
+
+.viewer__status:empty {
+  display: none;
+}
+
+.viewer__caption {
+  grid-area: caption;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.viewer__meta {
+  color: #a8adbd;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}

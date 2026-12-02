@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e6dfd2" />
+    <meta name="description" content="A photography project about portraits, and the people and occasions behind them." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>photoism: Moments, made to keep</title>
+    <script>
+      // Hide the board until the intro is ready, but never leave it hidden.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro', 'scene-3d')
+        window.introFailsafe = setTimeout(function () {
+          document.documentElement.classList.remove('intro', 'scene-3d')
+        }, 3000)
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="scene">
+      <div class="stage">
+      <div class="wall">
+      <section class="board" aria-labelledby="board-title">
+        <div class="board__inner">
+        <canvas class="cork" aria-hidden="true"></canvas>
+
+        <div class="board__centre">
+          <div class="note">
+            <h1 id="board-title">Moments, made to <em>keep</em></h1>
+            <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+          </div>
+        </div>
+
+        <ul class="prints" aria-label="Portrait photographs">
+          <li class="print print--1">
+            <div class="print__drag" data-name="Roksolana Zasiadko">
+              <div class="print__swing" data-depth="0.9">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -5deg">
+                    <img class="print__photo" src="/photos/curls.jpg" width="500" height="750" alt="Woman with soft curls and red lipstick looking aside" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--2">
+            <div class="print__drag" data-name="Yingchou Han">
+              <div class="print__swing" data-depth="0.5">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 3deg">
+                    <img class="print__photo" src="/photos/street-smile.jpg" width="960" height="640" alt="Smiling man with headphones on a city street" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--3">
+            <div class="print__drag" data-name="Henri Meilhac">
+              <div class="print__swing" data-depth="0.7">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 4deg">
+                    <img class="print__photo" src="/photos/lily.jpg" width="500" height="750" alt="Man with an orange lily held over one eye" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--4">
+            <div class="print__drag" data-name="Kahar Saidyhalam">
+              <div class="print__swing" data-depth="0.6">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 4deg">
+                    <img class="print__photo" src="/photos/straw-hat.jpg" width="960" height="639" alt="Older man with deep wrinkles wearing a straw hat" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--5">
+            <div class="print__drag" data-name="Christian Gertenbach">
+              <div class="print__swing" data-depth="0.8">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -4deg">
+                    <img class="print__photo" src="/photos/doorway.jpg" width="500" height="750" alt="Older person sitting beside a turquoise doorway" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--6">
+            <div class="print__drag" data-name="Warren Wong">
+              <div class="print__swing" data-depth="0.5">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -3deg">
+                    <img class="print__photo" src="/photos/golden-hour.jpg" width="960" height="657" alt="Smiling man with crossed arms in golden evening light" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--7">
+            <div class="print__drag" data-name="Avi Richards">
+              <div class="print__swing" data-depth="0.5">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -2deg">
+                    <img class="print__photo" src="/photos/scarf.jpg" width="960" height="720" alt="Woman wrapped in a patterned scarf in the desert" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--8">
+            <div class="print__drag" data-name="Jeremy Bishop">
+              <div class="print__swing" data-depth="1">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 5deg">
+                    <img class="print__photo" src="/photos/freckles.jpg" width="500" height="750" alt="Black and white close-up of a man with curly hair and freckles" draggable="false" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--9">
+            <div class="print__drag" data-name="Brooke Cagle">
+              <div class="print__swing" data-depth="0.9">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -3deg">
+                    <img class="print__photo" src="/photos/laughing.jpg" width="500" height="750" alt="Woman laughing in front of a rusted window frame" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--10">
+            <div class="print__drag" data-name="William Stitt">
+              <div class="print__swing" data-depth="0.4">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 3deg">
+                    <img class="print__photo" src="/photos/gaze.jpg" width="960" height="640" alt="Close portrait of a man looking up past the camera" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--11">
+            <div class="print__drag" data-name="Pete Bellis">
+              <div class="print__swing" data-depth="0.5">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 3deg">
+                    <img class="print__photo" src="/photos/snow-hood.jpg" width="960" height="638" alt="Woman in a hooded coat standing in the snow" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--12">
+            <div class="print__drag" data-name="Brooke Cagle">
+              <div class="print__swing" data-depth="0.6">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -4deg">
+                    <img class="print__photo" src="/photos/shutter.jpg" width="960" height="640" alt="Man with long locs sitting against a white shutter" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--13">
+            <div class="print__drag" data-name="Aditya Siva">
+              <div class="print__swing" data-depth="0.8">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: -2deg">
+                    <img class="print__photo" src="/photos/turban.jpg" width="500" height="764" alt="Older man in an orange turban sitting in a shaft of light" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="print print--14">
+            <div class="print__drag" data-name="Seth Doyle">
+              <div class="print__swing" data-depth="0.7">
+                <div class="print__enter">
+                  <figure class="print__card" style="--r: 5deg">
+                    <img class="print__photo" src="/photos/knit.jpg" width="500" height="500" alt="Woman in a knit jumper leaning against a wall" draggable="false" loading="lazy" />
+                    <img class="pin" src="/board/pin.png" width="96" height="96" alt="" draggable="false" />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <p class="visually-hidden" id="print-help">Drag a photo, or focus it and use the arrow keys, to move it.</p>
+        </div>
+
+        <div class="frame" aria-hidden="true">
+          <span class="rail rail--top"></span>
+          <span class="rail rail--right"></span>
+          <span class="rail rail--bottom"></span>
+          <span class="rail rail--left"></span>
+        </div>
+      </section>
+      </div>
+
+      <section class="table" aria-label="Photo album">
+        <div class="props" aria-hidden="true">
+          <img class="prop prop--camera" src="/table/camera.png" alt="" loading="lazy" draggable="false" />
+          <img class="prop prop--print prop--print-a" src="/album/field-laugh.jpg" alt="" loading="lazy" draggable="false" />
+          <img class="prop prop--print prop--print-b" src="/album/light-beams.jpg" alt="" loading="lazy" draggable="false" />
+          <img class="prop prop--pin prop--pin-a" src="/board/pin.png" alt="" draggable="false" />
+          <img class="prop prop--pin prop--pin-b" src="/board/pin.png" alt="" draggable="false" />
+        </div>
+        <div class="book-holder">
+          <div class="book">
+            <div class="book__board book__board--left" aria-hidden="true"></div>
+            <div class="book__board book__board--right" aria-hidden="true"></div>
+            <div class="page page--one page--base page--left">
+              <button class="mount" type="button" style="--tilt: -0.8deg" aria-label="Enlarge: A hand resting on the lace back of a wedding dress, with flowers in the wearer's braid" data-large="/album/embrace-large.jpg">
+                <img src="/album/embrace.jpg" width="3004" height="4500" alt="A hand resting on the lace back of a wedding dress, with flowers in the wearer's braid" style="object-position: 50% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+          <div class="leaf">
+            <div class="page page--three page--tall page--right">
+              <button class="mount" type="button" style="--tilt: -0.8deg" aria-label="Enlarge: A couple kissing on a windy beach as the veil blows around them" data-large="/album/beach-veil-large.jpg">
+                <img src="/album/beach-veil.jpg" width="6256" height="3648" alt="A couple kissing on a windy beach as the veil blows around them" style="object-position: 60% 50%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: 0.9deg" aria-label="Enlarge: A bride lifting a hand to the face of the person opposite, seen through a veil" data-large="/album/veil-large.jpg">
+                <img src="/album/veil.jpg" width="4202" height="2791" alt="A bride lifting a hand to the face of the person opposite, seen through a veil" style="object-position: 45% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: -0.5deg" aria-label="Enlarge: A couple dancing close under a chandelier" data-large="/album/first-dance-large.jpg">
+                <img src="/album/first-dance.jpg" width="3648" height="5472" alt="A couple dancing close under a chandelier" style="object-position: 50% 45%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="page page--three page--tall page--left">
+              <button class="mount" type="button" style="--tilt: 0.9deg" aria-label="Enlarge: A saxophone player lit in gold and magenta" data-large="/album/saxophone-large.jpg">
+                <img src="/album/saxophone.jpg" width="4368" height="2912" alt="A saxophone player lit in gold and magenta" style="object-position: 40% 50%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: -0.5deg" aria-label="Enlarge: Beams of stage light over the raised hands of a concert crowd" data-large="/album/light-beams-large.jpg">
+                <img src="/album/light-beams.jpg" width="4836" height="3224" alt="Beams of stage light over the raised hands of a concert crowd" style="object-position: 50% 50%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: 0.6deg" aria-label="Enlarge: A festival crowd seen from behind, one person with a yellow flower in their hair" data-large="/album/festival-large.jpg">
+                <img src="/album/festival.jpg" width="5200" height="3902" alt="A festival crowd seen from behind, one person with a yellow flower in their hair" style="object-position: 45% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="leaf">
+            <div class="page page--one page--right">
+              <button class="mount" type="button" style="--tilt: -0.8deg" aria-label="Enlarge: A concert crowd silhouetted against a burst of orange stage light" data-large="/album/crowd-large.jpg">
+                <img src="/album/crowd.jpg" width="5506" height="3671" alt="A concert crowd silhouetted against a burst of orange stage light" style="object-position: 55% 50%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="page page--one page--left">
+              <button class="mount" type="button" style="--tilt: 0.6deg" aria-label="Enlarge: A person in a hat and checked coat standing beside a vintage car" data-large="/album/old-car-large.jpg">
+                <img src="/album/old-car.jpg" width="3600" height="5400" alt="A person in a hat and checked coat standing beside a vintage car" style="object-position: 50% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="leaf">
+            <div class="page page--three page--right">
+              <button class="mount" type="button" style="--tilt: -0.8deg" aria-label="Enlarge: A person laughing in an open field" data-large="/album/field-laugh-large.jpg">
+                <img src="/album/field-laugh.jpg" width="5472" height="3648" alt="A person laughing in an open field" style="object-position: 50% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: 0.9deg" aria-label="Enlarge: A person in a red cap and denim jacket walking on a beach" data-large="/album/beach-walk-large.jpg">
+                <img src="/album/beach-walk.jpg" width="5472" height="3648" alt="A person in a red cap and denim jacket walking on a beach" style="object-position: 50% 40%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: -0.5deg" aria-label="Enlarge: Black and white portrait of an older person in a floral shirt" data-large="/album/floral-shirt-large.jpg">
+                <img src="/album/floral-shirt.jpg" width="2848" height="4269" alt="Black and white portrait of an older person in a floral shirt" style="object-position: 50% 35%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="page page--three page--tall page--left">
+              <button class="mount" type="button" style="--tilt: 0.9deg" aria-label="Enlarge: A person in a white jumper looking out of a car window" data-large="/album/car-window-large.jpg">
+                <img src="/album/car-window.jpg" width="3648" height="5472" alt="A person in a white jumper looking out of a car window" style="object-position: 50% 35%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: -0.5deg" aria-label="Enlarge: A couple holding each other, one with eyes closed" data-large="/album/couple-large.jpg">
+                <img src="/album/couple.jpg" width="6016" height="4016" alt="A couple holding each other, one with eyes closed" style="object-position: 55% 45%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+              <button class="mount" type="button" style="--tilt: 0.6deg" aria-label="Enlarge: A wedding couple in the doorway of a red brick building" data-large="/album/manor-wedding-large.jpg">
+                <img src="/album/manor-wedding.jpg" width="5279" height="3519" alt="A wedding couple in the doorway of a red brick building" style="object-position: 50% 60%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="leaf">
+            <div class="page page--one page--right">
+              <button class="mount" type="button" style="--tilt: 0.6deg" aria-label="Enlarge: A wedding couple embracing in front of tall cliffs above water" data-large="/album/cliff-vows-large.jpg">
+                <img src="/album/cliff-vows.jpg" width="3000" height="1687" alt="A wedding couple embracing in front of tall cliffs above water" style="object-position: 40% 55%" loading="lazy" draggable="false" />
+                <span class="mount__corners" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="page cover">
+              <h2 class="cover__title">photoism</h2>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <dialog class="lightbox" aria-label="Enlarged photo">
+      <img class="lightbox__photo" alt="" />
+      <button class="lightbox__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </dialog>
+  </body>
+</html>
