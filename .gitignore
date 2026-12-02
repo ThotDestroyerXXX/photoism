@@ -14,6 +14,7 @@ dist-ssr
 .claude
 .windsurf
 .agents
+_archive
 
 # Editor directories and files
 .vscode/*
